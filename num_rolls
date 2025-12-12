@@ -1,0 +1,39 @@
+import random
+
+def roll_dice(sides, num_rolls):
+    """
+    Симулирует бросок кубика с заданным количеством граней (sides)
+    заданное количество раз (num_rolls).
+    """
+    results = []
+    
+    # Цикл для выполнения заданного количества бросков
+    for i in range(num_rolls):
+        # random.randint(a, b) возвращает целое число N, где a <= N <= b
+        roll = random.randint(1, sides)
+        results.append(roll)
+        print(f"Бросок {i + 1}: {roll}")
+        
+    # Вычисление среднего значения
+    average = sum(results) / num_rolls
+    
+    return results, average
+
+# --- Основная часть программы (Настройки) ---
+
+# Выбираем случайное количество граней кубика (от 4 до 100)
+dice_sides = random.choice([4, 6, 8, 10, 12, 20, 100]) 
+# Выбираем случайное количество бросков (от 5 до 15)
+number_of_throws = random.randint(5, 15)
+
+print(f"--- 🔮 СИМУЛЯЦИЯ: Бросаем кубик D{dice_sides} ({number_of_throws} раз) ---")
+print("-" * 40)
+
+# Запуск симуляции
+final_results, final_average = roll_dice(dice_sides, number_of_throws)
+
+print("-" * 40)
+print(f"✨ ВСЕ БРОСКИ: {final_results}")
+# Среднее значение теоретически должно быть (dice_sides + 1) / 2
+print(f"📊 СРЕДНЕЕ ЗНАЧЕНИЕ: {final_average:.2f}") 
+print(f"Теоретическое среднее: {(dice_sides + 1) / 2:.2f}")
